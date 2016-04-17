@@ -14,7 +14,7 @@
 			$http.get(apiMethods.blocks.byHeight(ctrl.height))
 							.success(function (data) {
 								ctrl.details = data;
-							})
+							});
 		}
 
 		function nextBlock() {
