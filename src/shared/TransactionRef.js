@@ -11,7 +11,6 @@ class TransactionRef extends React.PureComponent {
     };
 
     render() {
-        console.log(this.props);
         const {networkId} = this.props.match.params;
         const routes = routeBuilder(networkId);
 
