@@ -7,6 +7,16 @@ import {routes} from './Routing';
 const REGULAR = 'regular';
 const BRIGHT = 'bright';
 
+const appearanceToClassName = appearance => {
+    switch (appearance) {
+        case REGULAR:
+            return 'no-accent';
+
+        default:
+            return '';
+    }
+};
+
 class AddressRef extends React.PureComponent {
     static propTypes = {
         address: PropTypes.string.isRequired,
@@ -18,20 +28,10 @@ class AddressRef extends React.PureComponent {
         appearance: BRIGHT
     };
 
-    appearanceToClassName = appearance => {
-        switch (appearance) {
-            case REGULAR:
-                return 'no-accent';
-
-            default:
-                return '';
-        }
-    };
-
     render() {
         const {address, appearance} = this.props;
         const title = this.props.title || address;
-        const className = this.appearanceToClassName(appearance);
+        const className = appearanceToClassName(appearance);
 
         return (<Link to={routes.addresses.one(address)} className={className}>{title}</Link>);
     }
